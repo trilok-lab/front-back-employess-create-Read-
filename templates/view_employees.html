@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Employees</title>
+</head>
+<body>
+    <h1>Employees List</h1>
+    <table border="1" id="employeeTable">
+        <thead>
+            <tr>
+                <th>First</th><th>Last</th><th>Age</th><th>Contact</th><th>Address</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    <br>
+    <button onclick="window.location.href='/'">Back to Index</button>
+
+    <script>
+    fetch("/api/employees/list/")
+        .then(response => response.json())
+        .then(data => {
+            let tbody = document.querySelector("#employeeTable tbody");
+            tbody.innerHTML = "";
+            data.forEach(emp => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${emp.first_name}</td>
+                        <td>${emp.last_name}</td>
+                        <td>${emp.age}</td>
+                        <td>${emp.contact_number}</td>
+                        <td>${emp.address}</td>
+                    </tr>
+                `;
+            });
+        });
+    </script>
+</body>
+</html>

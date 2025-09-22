@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Employee</title>
+</head>
+<body>
+    <h1>Add Employee</h1>
+    <form id="employeeForm">
+        <input type="text" name="first_name" placeholder="First Name" required><br>
+        <input type="text" name="last_name" placeholder="Last Name" required><br>
+        <input type="number" name="age" placeholder="Age" required><br>
+        <input type="text" name="contact_number" placeholder="Contact Number" required><br>
+        <textarea name="address" placeholder="Address" required></textarea><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <div id="message" style="margin-top:20px;"></div>
+
+    <script>
+    document.getElementById("employeeForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        let formData = new FormData(this);
+        let data = Object.fromEntries(formData.entries());
+
+        fetch("/api/employees/", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        })
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById("message").innerHTML = `
+                <p style="color:green;">Employee saved successfully!</p>
+                <button onclick="document.getElementById('employeeForm').reset();document.getElementById('message').innerHTML=''">Add Another</button>
+                <button onclick="window.location.href='/'">Back to Index</button>
+            `;
+        })
+        .catch(error => {
+            document.getElementById("message").innerHTML = `<p style="color:red;">Error: ${error}</p>`;
+        });
+    });
+    </script>
+</body>
+</html>
